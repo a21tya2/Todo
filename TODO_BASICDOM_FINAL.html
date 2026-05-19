@@ -1,0 +1,64 @@
+<html>
+    <title>
+        TODO
+    </title>
+    <body>
+        <h1>TODO LIST</h1>
+        <input placeholder="Add ur TODO" type="text">
+        <button onclick=addtodo()> ADD
+        </button>
+        <div id="todo"></div>
+        <script>
+            let count=0
+            function addtodo(){
+                let inputElement= document.querySelector("input")// input box value extraction
+                let todotext = inputElement.value// input value storing into a variable 
+                inputElement.value=""
+                
+                
+                //parent div
+                let parentdiv=document.createElement("div")// creating a new div to store that value
+                
+                count++;
+                let currentTodoNumber = count
+                // text span
+                let textspan= document.createElement("span")
+                textspan.innerHTML= currentTodoNumber+"."+ todotext + " "
+                parentdiv.appendChild(textspan)
+
+
+
+
+
+                //delete button
+                let parentdivbutton= document.createElement("button") // adding the delete button
+                parentdivbutton.innerHTML="DELETE"
+                parentdiv.appendChild(parentdivbutton) // since parentdiv is the parent div we call it
+                parentdivbutton.onclick=function(){
+                    parentdiv.remove();  // fucntions removes the entire div
+                }
+                
+                
+                
+                //input bocx
+                let parentdivinput = document.createElement("input")
+                parentdivinput.placeholder="CHANGES HERE"
+                parentdiv.appendChild(parentdivinput)
+               
+               
+                //edit button
+                let parentdivedit=document.createElement("button")
+                parentdivedit.innerHTML="EDIT"
+                parentdiv.appendChild(parentdivedit)
+                parentdivedit.onclick=function(){
+                textspan.innerHTML=currentTodoNumber +"." +parentdivinput.value+ " "
+                parentdivinput.value=""
+                
+                }
+                
+                let todoparent=document.getElementById("todo")// parent div and then appending the created element
+                todoparent.appendChild(parentdiv)
+            }
+        </script>
+    </body>
+</html>
